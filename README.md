@@ -133,7 +133,7 @@ OMP loads `omp.ts` through the package's `omp.extensions` manifest; Pi keeps its
 
 The OMP port is deliberately small: it registers a **Zentui** composer shape that paints the configured Editor style (Opencode, copy-friendly, Accent Rail, Minimalist) and keeps OMP's own input, autocomplete and status line. User messages, Thinking, Working line, Tool display, selector borders and the Footer are not applied on OMP, and saved values for them are not rewritten. Pi keeps the full Zentui component set.
 
-`/zentui` on OMP supports `editor` and `viewport-indicators` with `enable|disable|toggle`, and `preset <opencode|opencode-copy-friendly|rail|minimalist>`. The interactive settings panel is Pi-only. Opencode and Minimalist metadata include OMP's supported `fast`/`ultrafast` mode through `$fast_mode`. See [OMP compatibility](./docs/configuration.md#oh-my-pi-compatibility) for the exact differences from Pi.
+`/zentui` on OMP supports `editor` with `enable|disable|toggle`, and `preset <opencode|opencode-copy-friendly|rail|minimalist>`. The interactive settings panel is Pi-only. Opencode and Minimalist metadata include OMP's supported `fast`/`ultrafast` mode through `$fast_mode`. See [OMP compatibility](./docs/configuration.md#oh-my-pi-compatibility) for the exact differences from Pi.
 
 ## Configure
 

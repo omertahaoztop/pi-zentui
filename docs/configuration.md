@@ -1236,7 +1236,7 @@ OMP 19.2+ loads `omp.ts`, which registers one composer shape named **Zentui** th
 
 `npm run omp:dev` launches with only this extension; `npm run omp:install-local` links the checkout with `omp plugin link`. The OMP entry does not import pi-tui; width helpers come from `@oh-my-pi/pi-tui` through `extensions/zentui/text-width-omp.ts`, and Pi registers its own through `text-width-pi.ts`.
 
-`/zentui` in OMP supports `editor|viewport-indicators enable|disable|toggle` and `preset <opencode|opencode-copy-friendly|rail|minimalist>`. The interactive settings panel is Pi-only; edit `zentui.json` for other options.
+`/zentui` in OMP supports `editor enable|disable|toggle` and `preset <opencode|opencode-copy-friendly|rail|minimalist>`. The interactive settings panel is Pi-only; edit `zentui.json` for other options.
 
 | Surface          | OMP behavior                                                                                                                                                                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
