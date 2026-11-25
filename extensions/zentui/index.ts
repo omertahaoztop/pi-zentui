@@ -5,6 +5,7 @@ import type {
 	Theme,
 } from "@earendil-works/pi-coding-agent";
 import type { EditorTheme, TUI } from "@earendil-works/pi-tui";
+import "./text-width-pi.ts";
 import { CodexQuotaCollector, editorWantsCodexQuota } from "./codex-quota.ts";
 import { CodexHeaderQuota } from "./codex-quota-headers.ts";
 import { componentColor } from "./component-colors.ts";
@@ -82,7 +83,6 @@ import type { HostTemplateValues } from "./host-template-values.ts";
 import {
 	createTurnSummaryData,
 	InteractionMetricsTracker,
-	renderTurnSummaryEntry,
 	TURN_SUMMARY_ENTRY_TYPE,
 } from "./interaction-summary.ts";
 import { LayeredEditorConsumer } from "./layered-editor.ts";
@@ -119,6 +119,7 @@ import { ThinkingExperimentalController } from "./thinking-experimental.ts";
 import { createToolDisplayController } from "./tool-display/controller.ts";
 import { nativeToolRenderers, toolDisplayHighlighter } from "./tool-display/host.ts";
 import { PendingPreimages } from "./tool-display/pending.ts";
+import { renderTurnSummaryEntry } from "./turn-summary-entry.ts";
 import { TurnSummaryRateTracker } from "./turn-summary-rate.ts";
 import { editorWantsContext, PolishedEditor, WrappedPolishedEditor } from "./ui.ts";
 import { installUserMessageStyle, removeUserMessageStyle } from "./user-message.ts";
