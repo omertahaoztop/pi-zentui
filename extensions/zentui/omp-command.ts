@@ -2,10 +2,9 @@ import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { saveComponentPreset, saveEditorComponentPatch, type ZentuiConfig } from "./config.ts";
 import { componentPresets, getComponentPreset } from "./presets.ts";
 
-const USAGE = `Usage: /zentui [editor|viewport-indicators] [enable|disable|toggle], /zentui preset <${componentPresets.map(({ id }) => id).join("|")}>`;
+const USAGE = `Usage: /zentui editor [enable|disable|toggle], /zentui preset <${componentPresets.map(({ id }) => id).join("|")}>`;
 const SETTINGS_NOTE =
 	"The interactive Zentui settings panel is Pi-only; edit zentui.json for other options.";
-const TOGGLES = ["editor", "viewport-indicators"] as const;
 const ACTIONS = ["enable", "disable", "toggle"] as const;
 
 export type OmpCommandHost = {
@@ -17,7 +16,7 @@ export type OmpCommandHost = {
 function completions(prefix: string) {
 	const normalized = prefix.trimStart().toLowerCase();
 	const values = [
-		...TOGGLES.flatMap((name) => ACTIONS.map((action) => `${name} ${action}`)),
+		...ACTIONS.map((action) => `editor ${action}`),
 		...componentPresets.map(({ id }) => `preset ${id}`),
 	];
 	const matches = values
@@ -28,7 +27,7 @@ function completions(prefix: string) {
 
 function summary(config: ZentuiConfig): string {
 	const editor = config.components.editor;
-	return `Zentui editor: ${editor.enabled ? "enabled" : "disabled"} (${editor.style}), viewport indicators ${editor.viewportIndicators ? "on" : "off"}. ${SETTINGS_NOTE}`;
+	return `Zentui editor: ${editor.enabled ? "enabled" : "disabled"} (${editor.style}). ${SETTINGS_NOTE}`;
 }
 
 export function registerOmpZentuiCommand(pi: ExtensionAPI, host: OmpCommandHost): void {
@@ -50,19 +49,13 @@ export function registerOmpZentuiCommand(pi: ExtensionAPI, host: OmpCommandHost)
 					host.changed(ctx);
 					return notify(`Preset saved: ${preset.label}`);
 				}
-				const toggle = TOGGLES.find((name) => name === target);
 				const valid = ACTIONS.find((name) => name === action);
-				if (!toggle || !valid || words.length !== 2) return notify(USAGE, "warning");
-				const editor = host.getConfig().components.editor;
-				const current = toggle === "editor" ? editor.enabled : editor.viewportIndicators;
+				if (target !== "editor" || !valid || words.length !== 2) return notify(USAGE, "warning");
+				const current = host.getConfig().components.editor.enabled;
 				const enabled = valid === "toggle" ? !current : valid === "enable";
-				saveEditorComponentPatch(
-					toggle === "editor" ? { enabled } : { viewportIndicators: enabled },
-				);
+				saveEditorComponentPatch({ enabled });
 				host.changed(ctx);
-				notify(
-					`${toggle === "editor" ? "Editor" : "Editor viewport indicators"}: ${enabled ? "enabled" : "disabled"}`,
-				);
+				notify(`Editor: ${enabled ? "enabled" : "disabled"}`);
 			} catch (error) {
 				notify(
 					`Could not update Zentui settings: ${error instanceof Error ? error.message : String(error)}`,
